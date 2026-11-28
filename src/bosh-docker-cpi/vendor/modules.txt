@@ -16,11 +16,11 @@ github.com/bmatcuk/doublestar
 # github.com/cespare/xxhash/v2 v2.3.0
 ## explicit; go 1.11
 github.com/cespare/xxhash/v2
-# github.com/cloudfoundry/bosh-cpi-go v0.0.0-20261114100113-be5660683e5d
+# github.com/cloudfoundry/bosh-cpi-go v0.0.0-20261121100112-4f3eae96e8d2
 ## explicit; go 1.26.11
 github.com/cloudfoundry/bosh-cpi-go/apiv1
 github.com/cloudfoundry/bosh-cpi-go/rpc
-# github.com/cloudfoundry/bosh-utils v0.0.676
+# github.com/cloudfoundry/bosh-utils v0.0.678
 ## explicit; go 1.26.11
 github.com/cloudfoundry/bosh-utils/errors
 github.com/cloudfoundry/bosh-utils/logger
@@ -74,8 +74,8 @@ github.com/docker/go-units
 # github.com/felixge/httpsnoop v1.1.0
 ## explicit; go 1.25
 github.com/felixge/httpsnoop
-# github.com/gkampitakis/ciinfo v0.3.5
-## explicit; go 1.20
+# github.com/gkampitakis/go-snaps v0.5.26
+## explicit; go 1.23
 # github.com/go-logr/logr v1.4.4
 ## explicit; go 1.18
 github.com/go-logr/logr
@@ -104,6 +104,8 @@ github.com/maxbrunsfeld/counterfeiter/v6
 github.com/maxbrunsfeld/counterfeiter/v6/arguments
 github.com/maxbrunsfeld/counterfeiter/v6/command
 github.com/maxbrunsfeld/counterfeiter/v6/generator
+# github.com/mfridman/tparse v0.20.0
+## explicit; go 1.26.7
 # github.com/moby/docker-image-spec v1.3.1
 ## explicit; go 1.18
 github.com/moby/docker-image-spec/specs-go/v1
@@ -165,12 +167,10 @@ github.com/opencontainers/image-spec/specs-go/v1
 # github.com/pkg/errors v0.9.1
 ## explicit
 github.com/pkg/errors
-# github.com/sergi/go-diff v1.4.5
-## explicit; go 1.13
-# github.com/tidwall/gjson v1.20.5
+# github.com/tidwall/gjson v1.20.7
 ## explicit; go 1.23
-# github.com/tidwall/sjson v1.2.11
-## explicit; go 1.23
+# github.com/tidwall/pretty v1.3.1
+## explicit; go 1.16
 # go.opentelemetry.io/auto/sdk v1.2.2
 ## explicit; go 1.25.0
 go.opentelemetry.io/auto/sdk
@@ -288,9 +288,9 @@ golang.org/x/tools/internal/stdlib
 golang.org/x/tools/internal/typeparams
 golang.org/x/tools/internal/typesinternal
 golang.org/x/tools/internal/versions
-# google.golang.org/genproto/googleapis/api v0.0.0-20261118221215-c8830f628b3f
+# google.golang.org/genproto/googleapis/api v0.0.0-20261123191846-1e707ab9fbc2
 ## explicit; go 1.26.0
-# google.golang.org/genproto/googleapis/rpc v0.0.0-20261118221215-c8830f628b3f
+# google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2
 ## explicit; go 1.26.0
 # google.golang.org/grpc v1.85.0
 ## explicit; go 1.26.0
