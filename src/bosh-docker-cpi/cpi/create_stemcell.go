@@ -16,9 +16,9 @@ func NewCreateStemcellMethod(stemcellImporter bstem.Importer) CreateStemcellMeth
 }
 
 func (a CreateStemcellMethod) CreateStemcell(
-	imagePath string, _ apiv1.StemcellCloudProps) (apiv1.StemcellCID, error) {
+	imagePath string, cloudProps apiv1.StemcellCloudProps) (apiv1.StemcellCID, error) {
 
-	stemcell, err := a.stemcellImporter.ImportFromPath(imagePath)
+	stemcell, err := a.stemcellImporter.ImportFromPath(imagePath, cloudProps)
 	if err != nil {
 		return apiv1.StemcellCID{}, bosherr.WrapErrorf(err, "Importing stemcell from '%s'", imagePath)
 	}

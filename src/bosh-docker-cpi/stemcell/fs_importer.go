@@ -44,8 +44,13 @@ func NewFSImporter(
 	}
 }
 
-func (i FSImporter) ImportFromPath(imagePath string) (Stemcell, error) {
+func (i FSImporter) ImportFromPath(imagePath string, cloudProps apiv1.StemcellCloudProps) (Stemcell, error) {
 	i.logger.Debug(i.logTag, "Importing stemcell from path '%s'", imagePath)
+
+	arch, err := dockerArchitecture(cloudProps)
+	if err != nil {
+		return nil, err
+	}
 
 	id, err := i.uuidGen.Generate()
 	if err != nil {
@@ -74,7 +79,7 @@ func (i FSImporter) ImportFromPath(imagePath string) (Stemcell, error) {
 	opts := dkrimages.ImportOptions{
 		Message:  "bosh",
 		Tag:      id,
-		Platform: "linux/amd64",
+		Platform: "linux/" + arch,
 	}
 
 	repo := "bosh.io/stemcells"
@@ -111,6 +116,28 @@ func (i FSImporter) ImportFromPath(imagePath string) (Stemcell, error) {
 	cid := repo + ":" + id
 
 	return NewImage(apiv1.NewStemcellCID(cid), i.dkrClient, i.logger), nil
+}
+
+// dockerArchitecture maps the stemcell's cloud_properties.architecture to
+// Docker's. Stemcells that do not declare one are amd64.
+func dockerArchitecture(cloudProps apiv1.StemcellCloudProps) (string, error) {
+	var props struct {
+		Architecture string `json:"architecture"`
+	}
+
+	err := cloudProps.As(&props)
+	if err != nil {
+		return "", bosherr.WrapError(err, "Unmarshaling stemcell cloud properties")
+	}
+
+	switch props.Architecture {
+	case "", "x86_64":
+		return "amd64", nil
+	case "aarch64":
+		return "arm64", nil
+	default:
+		return "", bosherr.Errorf("Unsupported stemcell architecture '%s'", props.Architecture)
+	}
 }
 
 // todo should be in docker client?

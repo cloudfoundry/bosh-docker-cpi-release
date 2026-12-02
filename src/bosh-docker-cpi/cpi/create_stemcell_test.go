@@ -1,6 +1,7 @@
 package cpi_test
 
 import (
+	"encoding/json"
 	"errors"
 
 	"github.com/cloudfoundry/bosh-cpi-go/apiv1"
@@ -24,17 +25,20 @@ var _ = Describe("CreateStemcellMethod", func() {
 		method = cpi.NewCreateStemcellMethod(fakeImporter)
 	})
 
-	It("imports the stemcell and returns its CID", func() {
+	It("imports the stemcell with its cloud properties and returns its CID", func() {
 		expectedCID := apiv1.NewStemcellCID("imported-stemcell-id")
 		fakeStemcell.IDReturns(expectedCID)
 		fakeImporter.ImportFromPathReturns(fakeStemcell, nil)
+		cloudProps := apiv1.CloudPropsImpl{RawMessage: json.RawMessage(`{"architecture": "aarch64"}`)}
 
-		cid, err := method.CreateStemcell("/path/to/image", nil)
+		cid, err := method.CreateStemcell("/path/to/image", cloudProps)
 		Expect(err).NotTo(HaveOccurred())
 		Expect(cid).To(Equal(expectedCID))
 
 		Expect(fakeImporter.ImportFromPathCallCount()).To(Equal(1))
-		Expect(fakeImporter.ImportFromPathArgsForCall(0)).To(Equal("/path/to/image"))
+		imagePath, importedProps := fakeImporter.ImportFromPathArgsForCall(0)
+		Expect(imagePath).To(Equal("/path/to/image"))
+		Expect(importedProps).To(Equal(cloudProps))
 	})
 
 	It("returns error when importing fails", func() {

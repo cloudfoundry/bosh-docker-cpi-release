@@ -9,7 +9,7 @@ import (
 //counterfeiter:generate . Importer
 
 type Importer interface {
-	ImportFromPath(string) (Stemcell, error)
+	ImportFromPath(string, apiv1.StemcellCloudProps) (Stemcell, error)
 }
 
 //counterfeiter:generate . Finder

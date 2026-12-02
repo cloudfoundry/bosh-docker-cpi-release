@@ -51,7 +51,7 @@ func NewLightImporter(
 }
 
 // ImportFromPath imports a light stemcell by pulling the referenced Docker image
-func (i LightImporter) ImportFromPath(imagePath string) (Stemcell, error) {
+func (i LightImporter) ImportFromPath(imagePath string, _ apiv1.StemcellCloudProps) (Stemcell, error) {
 	i.logger.Debug(i.logTag, "Importing light stemcell from path '%s'", imagePath)
 
 	// Parse metadata

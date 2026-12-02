@@ -10,6 +10,10 @@ Known limitations:
   - works during `bosh create-env` but not in `bosh deploy`
   - will be fixed in the Director when we wait for Agent to be responsive after attach_disk CPI call
 
+## Stemcell Architecture
+
+A stemcell's image is imported for the architecture in its `stemcell.MF` (`cloud_properties.architecture`: `x86_64` or `aarch64`); a stemcell without it is imported as amd64.
+
 ## Light Stemcells
 
 The Docker CPI supports "light" stemcells, which contain only metadata and a Docker image reference instead of a full image archive. This allows BOSH to pull images directly from container registries, reducing stemcell file size and enabling faster deployments.

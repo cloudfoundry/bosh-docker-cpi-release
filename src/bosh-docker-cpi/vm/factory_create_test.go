@@ -18,17 +18,18 @@ import (
 	"bosh-docker-cpi/config"
 )
 
-// fakeDockerAPI answers just enough of the Docker Engine API for Create to reach
-// ContainerCreate. It refuses to start the container, so Create returns before
-// it needs the agent env written into a running container; what matters here is
-// the request Create sent.
+// fakeDockerAPI answers just enough of the Docker Engine API for Factory.Create
+// and Container.restartByRecreating to reach ContainerCreate. It refuses to start
+// the container, so both return before they need the agent env written into a
+// running container; what matters here is the request they sent.
 type fakeDockerAPI struct {
 	server *httptest.Server
 
-	mu              sync.Mutex
-	networkCreates  int
-	containerCreate []byte
-	handlerErr      error // assertions cannot run on the server goroutine
+	mu                      sync.Mutex
+	networkCreates          int
+	containerCreate         []byte
+	containerCreatePlatform string
+	handlerErr              error // assertions cannot run on the server goroutine
 }
 
 func newFakeDockerAPI() *fakeDockerAPI {
@@ -46,18 +47,36 @@ func (f *fakeDockerAPI) handle(w http.ResponseWriter, r *http.Request) {
 		f.networkCreates++
 		f.reply(w, http.StatusCreated, `{"Id": "network-id"}`)
 
+	case r.Method == http.MethodGet && strings.Contains(r.URL.Path, "/containers/") && strings.HasSuffix(r.URL.Path, "/json"):
+		f.reply(w, http.StatusOK, `{
+			"Id": "container-id",
+			"Config": {"Image": "stemcell-image"},
+			"HostConfig": {},
+			"NetworkSettings": {"Networks": {}}
+		}`)
+
 	case r.Method == http.MethodPost && strings.HasSuffix(r.URL.Path, "/containers/create"):
 		body, err := io.ReadAll(r.Body)
 		if err != nil {
 			f.handlerErr = err
 		}
 		f.containerCreate = body
+		f.containerCreatePlatform = r.URL.Query().Get("platform")
 		f.reply(w, http.StatusCreated, `{"Id": "container-id", "Warnings": []}`)
 
 	case r.Method == http.MethodPost && strings.HasSuffix(r.URL.Path, "/start"):
 		f.reply(w, http.StatusInternalServerError, `{"message": "start refused by test"}`)
 
+	case r.Method == http.MethodPost && strings.HasSuffix(r.URL.Path, "/kill"):
+		w.WriteHeader(http.StatusNoContent)
+
 	case r.Method == http.MethodDelete && strings.Contains(r.URL.Path, "/containers/"):
+		w.WriteHeader(http.StatusNoContent)
+
+	case r.Method == http.MethodGet && strings.HasSuffix(r.URL.Path, "/volumes"):
+		f.reply(w, http.StatusOK, `{"Volumes": [{"Name": "disk-id"}]}`)
+
+	case r.Method == http.MethodDelete && strings.Contains(r.URL.Path, "/volumes/"):
 		w.WriteHeader(http.StatusNoContent)
 
 	default:
@@ -202,6 +221,12 @@ var _ = Describe("Factory.Create", func() {
 			Expect(docker.networkCreates).To(BeZero())
 			Expect(docker.containerCreate).To(BeEmpty())
 		})
+	})
+
+	It("leaves the platform to the stemcell image", func() {
+		expectReachedStart(create(config.Config{}, `{}`))
+
+		Expect(docker.containerCreatePlatform).To(BeEmpty())
 	})
 
 	Describe("LXCFS binds", func() {

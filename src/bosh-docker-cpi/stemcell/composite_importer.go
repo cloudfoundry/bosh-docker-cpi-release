@@ -1,6 +1,7 @@
 package stemcell
 
 import (
+	"github.com/cloudfoundry/bosh-cpi-go/apiv1"
 	bosherr "github.com/cloudfoundry/bosh-utils/errors"
 	boshlog "github.com/cloudfoundry/bosh-utils/logger"
 	boshsys "github.com/cloudfoundry/bosh-utils/system"
@@ -38,7 +39,7 @@ func NewCompositeImporter(
 }
 
 // ImportFromPath imports a stemcell, automatically detecting if it's light or traditional
-func (i CompositeImporter) ImportFromPath(imagePath string) (Stemcell, error) {
+func (i CompositeImporter) ImportFromPath(imagePath string, cloudProps apiv1.StemcellCloudProps) (Stemcell, error) {
 	i.logger.Debug(i.logTag, "Detecting stemcell type for '%s'", imagePath)
 
 	// Try to parse metadata to detect if it's a light stemcell
@@ -49,9 +50,9 @@ func (i CompositeImporter) ImportFromPath(imagePath string) (Stemcell, error) {
 
 	if isLight {
 		i.logger.Debug(i.logTag, "Detected light stemcell, using LightImporter")
-		return i.lightImporter.ImportFromPath(imagePath)
+		return i.lightImporter.ImportFromPath(imagePath, cloudProps)
 	}
 
 	i.logger.Debug(i.logTag, "Detected traditional stemcell, using FSImporter")
-	return i.fsImporter.ImportFromPath(imagePath)
+	return i.fsImporter.ImportFromPath(imagePath, cloudProps)
 }

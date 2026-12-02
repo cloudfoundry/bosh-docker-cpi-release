@@ -15,7 +15,6 @@ import (
 	dkrnet "github.com/docker/docker/api/types/network"
 	"github.com/docker/docker/api/types/volume"
 	dkrclient "github.com/docker/docker/client"
-	specs "github.com/opencontainers/image-spec/specs-go/v1"
 
 	bdisk "bosh-docker-cpi/disk"
 )
@@ -266,12 +265,10 @@ func (c Container) restartByRecreating(diskID apiv1.DiskCID, diskPath string) er
 
 	netConfig := c.copyNetworks(conf)
 	netConfig, additionalEndPtConfigs := splitNetworkSettings(netConfig)
-	var platform specs.Platform
-	platform.OS = "linux"
-	platform.Architecture = "amd64"
 
+	// No platform: Docker runs the image as the platform it was imported or pulled for.
 	_, err = c.dkrClient.ContainerCreate(
-		context.TODO(), conf.Config, conf.HostConfig, netConfig, &platform, c.id.AsString())
+		context.TODO(), conf.Config, conf.HostConfig, netConfig, nil, c.id.AsString())
 	if err != nil {
 		return bosherr.WrapError(err, "Creating container")
 	}
