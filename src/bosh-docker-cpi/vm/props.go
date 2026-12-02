@@ -2,7 +2,6 @@ package vm
 
 import (
 	dkrcont "github.com/docker/docker/api/types/container"
-	specs "github.com/opencontainers/image-spec/specs-go/v1"
 )
 
 type Props struct {
@@ -11,7 +10,6 @@ type Props struct {
 	// Allow all Docker options
 	// ./src/github.com/docker/engine-api/types/container/host_config.go
 	dkrcont.HostConfig `json:",inline"`
-	specs.Platform
 
 	ForceStartWithSystemD    bool `json:"force_start_with_systemd"`
 	ForceStartWithoutSystemD bool `json:"force_start_without_systemd"`

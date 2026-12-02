@@ -180,11 +180,9 @@ func (f Factory) Create(agentID apiv1.AgentID, stemcell bstem.Stemcell,
 
 	netConfig, additionalEndPtConfigs := splitNetworkSettings(netConfig)
 
-	vmProps.Platform.OS = "linux"           //nolint:staticcheck
-	vmProps.Platform.Architecture = "amd64" //nolint:staticcheck
-
+	// No platform: Docker runs the image as the platform it was imported or pulled for.
 	container, err := f.dkrClient.ContainerCreate(
-		context.TODO(), containerConfig, &vmProps.HostConfig, netConfig, &vmProps.Platform, id.AsString())
+		context.TODO(), containerConfig, &vmProps.HostConfig, netConfig, nil, id.AsString())
 	if err != nil {
 		return Container{}, bosherr.WrapError(err, "Creating container")
 	}
