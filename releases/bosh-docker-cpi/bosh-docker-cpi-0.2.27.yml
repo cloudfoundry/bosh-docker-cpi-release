@@ -1,0 +1,33 @@
+name: bosh-docker-cpi
+version: 0.2.27
+commit_hash: d50a93c
+uncommitted_changes: false
+jobs:
+- name: docker_cpi
+  version: 262cfb70c1713e13893843c62a9ce6cb9b5d2ab71bd53e27f767ae3fad1059eb
+  fingerprint: 262cfb70c1713e13893843c62a9ce6cb9b5d2ab71bd53e27f767ae3fad1059eb
+  sha1: sha256:e162932e3ecc4c4461cdfe654a0187d9324996788db40e76a389ee9812370c81
+  packages:
+  - docker_cpi
+packages:
+- name: docker_cpi
+  version: e62276bd95681848c23dfeb2217368766bad58a2bbc4b889decc499daf6ab1e4
+  fingerprint: e62276bd95681848c23dfeb2217368766bad58a2bbc4b889decc499daf6ab1e4
+  sha1: sha256:f9fd5216ab3700ccbee5c41e55aa13040f3e8806b7573ba794d61315ae80e06a
+  dependencies:
+  - golang-1-linux
+  - golang-1-darwin
+- name: golang-1-darwin
+  version: eb321857c2194ee3b57d0c2fd27472eca87e02770d757e704d1b5a093cdcf835
+  fingerprint: eb321857c2194ee3b57d0c2fd27472eca87e02770d757e704d1b5a093cdcf835
+  sha1: sha256:dfd81a1136cf2dfa59c31b22926bfcceb595b50a5d7b326a4c76af23e0b121c7
+  dependencies: []
+- name: golang-1-linux
+  version: a4b9691a812fb7d4d176d4e4f8c781a9eb2184b10c63cb78d6ad113ade19d2dc
+  fingerprint: a4b9691a812fb7d4d176d4e4f8c781a9eb2184b10c63cb78d6ad113ade19d2dc
+  sha1: sha256:ea489c35e1657d92b45f3f2419e192afab05b7ee0fbbef9a02bd569350fa9f82
+  dependencies: []
+license:
+  version: b4d84875bb1ce23eb9d025af74283cc974fc0ee6254c398c50cc1f0b7819131e
+  fingerprint: b4d84875bb1ce23eb9d025af74283cc974fc0ee6254c398c50cc1f0b7819131e
+  sha1: sha256:e30d4300928f4c74227694f809d508b3c1f9a63806e18c9e5315b2380903cd2c
