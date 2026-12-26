@@ -16,12 +16,12 @@ github.com/bmatcuk/doublestar
 # github.com/cespare/xxhash/v2 v2.3.0
 ## explicit; go 1.11
 github.com/cespare/xxhash/v2
-# github.com/cloudfoundry/bosh-cpi-go v0.0.0-20261208175316-49d7f309bbc3
+# github.com/cloudfoundry/bosh-cpi-go v0.0.0-20261221183653-d21c7ba0f203
 ## explicit; go 1.26.12
 github.com/cloudfoundry/bosh-cpi-go/apiv1
 github.com/cloudfoundry/bosh-cpi-go/rpc
-# github.com/cloudfoundry/bosh-utils v0.0.681
-## explicit; go 1.26.11
+# github.com/cloudfoundry/bosh-utils v0.0.683
+## explicit; go 1.26.12
 github.com/cloudfoundry/bosh-utils/errors
 github.com/cloudfoundry/bosh-utils/logger
 github.com/cloudfoundry/bosh-utils/system
@@ -114,7 +114,7 @@ github.com/moby/docker-image-spec/specs-go/v1
 # github.com/nu7hatch/gouuid v0.0.0-20131221200532-179d4d0c4d8d
 ## explicit
 github.com/nu7hatch/gouuid
-# github.com/onsi/ginkgo/v2 v2.40.0
+# github.com/onsi/ginkgo/v2 v2.40.3
 ## explicit; go 1.26.7
 github.com/onsi/ginkgo/v2
 github.com/onsi/ginkgo/v2/config
@@ -142,7 +142,7 @@ github.com/onsi/ginkgo/v2/internal/reporters
 github.com/onsi/ginkgo/v2/internal/testingtproxy
 github.com/onsi/ginkgo/v2/reporters
 github.com/onsi/ginkgo/v2/types
-# github.com/onsi/gomega v1.47.2
+# github.com/onsi/gomega v1.47.5
 ## explicit; go 1.26.7
 github.com/onsi/gomega
 github.com/onsi/gomega/format

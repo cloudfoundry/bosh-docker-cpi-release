@@ -3,13 +3,13 @@ module bosh-docker-cpi
 go 1.26.12
 
 require (
-	github.com/cloudfoundry/bosh-cpi-go v0.0.0-20261208175316-49d7f309bbc3
-	github.com/cloudfoundry/bosh-utils v0.0.681
+	github.com/cloudfoundry/bosh-cpi-go v0.0.0-20261221183653-d21c7ba0f203
+	github.com/cloudfoundry/bosh-utils v0.0.683
 	github.com/containerd/errdefs v1.0.0
 	github.com/docker/docker v28.5.2+incompatible
 	github.com/docker/go-connections v0.8.2
-	github.com/onsi/ginkgo/v2 v2.40.0
-	github.com/onsi/gomega v1.47.2
+	github.com/onsi/ginkgo/v2 v2.40.3
+	github.com/onsi/gomega v1.47.5
 	gopkg.in/yaml.v3 v3.0.1
 )
 
