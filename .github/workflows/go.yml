@@ -20,7 +20,7 @@ jobs:
       with:
         go-version-file: src/bosh-docker-cpi/go.mod
     - run: scripts/go-generate
-    - uses: golangci/golangci-lint-action@v9
+    - uses: golangci/golangci-lint-action@v10
       with:
         working-directory: src/bosh-docker-cpi/
 
